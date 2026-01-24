@@ -4,6 +4,7 @@ import com.biometric.payment.model.Merchant;
 import com.biometric.payment.model.Transaction;
 import com.biometric.payment.model.User;
 import com.biometric.payment.repository.TransactionRepository;
+import com.biometric.payment.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -14,15 +15,53 @@ public class PaymentService {
     private final UserService userService;
     private final MerchantService merchantService;
     private final TransactionRepository transactionRepository;
+    private final UserRepository userRepository;
 
     public PaymentService(
             UserService userService,
             MerchantService merchantService,
-            TransactionRepository transactionRepository
+            TransactionRepository transactionRepository, UserRepository userRepository
     ) {
         this.userService = userService;
         this.merchantService = merchantService;
         this.transactionRepository = transactionRepository;
+        this.userRepository = userRepository;
+    }
+    public Transaction processBiometricPayment(
+            Integer templateId,
+            String merchantId,
+            Double amount
+    ) {
+        if (amount <= 0) {
+            throw new RuntimeException("Invalid amount");
+        }
+
+        User user = userRepository.findByFingerprintTemplateId(templateId)
+                .orElseThrow(() -> new RuntimeException("User not found for fingerprint"));
+
+        Merchant merchant = merchantService.getMerchantById(merchantId);
+
+        if (user.getWalletBalance() < amount) {
+            throw new RuntimeException("Insufficient balance");
+        }
+
+        // Deduct user balance
+        user.setWalletBalance(user.getWalletBalance() - amount);
+
+        // Credit merchant
+        merchant.setWalletBalance(merchant.getWalletBalance() + amount);
+
+        userRepository.save(user);
+        merchantService.save(merchant);
+
+        Transaction transaction = new Transaction();
+        transaction.setUserId(user.getId());
+        transaction.setMerchantId(merchantId);
+        transaction.setAmount(amount);
+        transaction.setTimestamp(Instant.now());
+        transaction.setStatus("SUCCESS");
+
+        return transactionRepository.save(transaction);
     }
 
     public Transaction processPayment(String userId, String merchantId, Double amount) {

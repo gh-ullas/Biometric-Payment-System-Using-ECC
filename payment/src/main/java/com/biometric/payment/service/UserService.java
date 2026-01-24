@@ -28,6 +28,15 @@ public class UserService {
         return userRepository.findById(userId);
     }
 
+    public User linkFingerprint(String userId, Integer templateId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        user.setFingerprintTemplateId(templateId);
+        return userRepository.save(user);
+    }
+
+
     public User addMoneyToWallet(String userId, Double amount) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));

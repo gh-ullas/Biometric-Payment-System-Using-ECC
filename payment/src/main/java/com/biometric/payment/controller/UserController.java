@@ -1,5 +1,6 @@
 package com.biometric.payment.controller;
 
+import com.biometric.payment.dto.FingerprintLinkRequest;
 import com.biometric.payment.model.User;
 import com.biometric.payment.service.UserService;
 import org.springframework.web.bind.annotation.*;
@@ -32,4 +33,13 @@ public class UserController {
     ) {
         return userService.addMoneyToWallet(id, amount);
     }
+
+    @PostMapping("/link-fingerprint")
+    public User linkFingerprint(@RequestBody FingerprintLinkRequest request) {
+        return userService.linkFingerprint(
+                request.getUserId(),
+                request.getFingerprintTemplateId()
+        );
+    }
+
 }
