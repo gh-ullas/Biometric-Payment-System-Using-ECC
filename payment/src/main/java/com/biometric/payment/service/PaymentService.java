@@ -16,16 +16,20 @@ public class PaymentService {
     private final MerchantService merchantService;
     private final TransactionRepository transactionRepository;
     private final UserRepository userRepository;
+    private final KeyExchangeService keyExchangeService;
 
     public PaymentService(
             UserService userService,
             MerchantService merchantService,
-            TransactionRepository transactionRepository, UserRepository userRepository
+            TransactionRepository transactionRepository,
+            UserRepository userRepository,
+            KeyExchangeService keyExchangeService
     ) {
         this.userService = userService;
         this.merchantService = merchantService;
         this.transactionRepository = transactionRepository;
         this.userRepository = userRepository;
+        this.keyExchangeService = keyExchangeService;
     }
     public Transaction processBiometricPayment(
             Integer templateId,
@@ -59,6 +63,7 @@ public class PaymentService {
         transaction.setMerchantId(merchantId);
         transaction.setAmount(amount);
         transaction.setTimestamp(Instant.now());
+        transaction.setType("PAYMENT");
         transaction.setStatus("SUCCESS");
 
         return transactionRepository.save(transaction);
@@ -86,7 +91,7 @@ public class PaymentService {
         merchant.setWalletBalance(merchant.getWalletBalance() + amount);
 
         // Save updated balances
-        userService.addMoneyToWallet(user.getId(), 0.0); // force save
+        userService.save(user);
         merchantService.save(merchant);
 
         // Save transaction
@@ -95,6 +100,65 @@ public class PaymentService {
         transaction.setMerchantId(merchantId);
         transaction.setAmount(amount);
         transaction.setTimestamp(Instant.now());
+        transaction.setType("PAYMENT");
+        transaction.setStatus("SUCCESS");
+
+        return transactionRepository.save(transaction);
+    }
+
+    public Transaction processSecureBiometricPayment(
+            String deviceId,
+            String base64Iv,
+            String base64Ciphertext,
+            String base64Tag
+    ) throws Exception {
+
+        // 1. Get shared secret using deviceId
+        byte[] sharedSecret = keyExchangeService.getSharedSecret(deviceId);
+
+        // 2. Derive AES key via SHA-256
+        java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+        byte[] aesKey = md.digest(sharedSecret);
+
+        // 3. Decrypt payload
+        String decryptedJson = com.biometric.payment.security.AESUtil.decrypt(
+                base64Ciphertext, base64Iv, base64Tag, aesKey
+        );
+
+        // Parse JSON payload using org.json
+        org.json.JSONObject root = new org.json.JSONObject(decryptedJson);
+        Integer templateId = root.getInt("templateId");
+        String merchantId = root.getString("merchantId");
+        double amount = root.getDouble("amount");
+
+        // 4. Validate
+        if (amount <= 0 || amount > 5000) {
+            throw new RuntimeException("Invalid amount. Must be between ₹1 and ₹5000.");
+        }
+
+        User user = userRepository.findByFingerprintTemplateId(templateId)
+                .orElseThrow(() -> new RuntimeException("User not found for fingerprint"));
+
+        Merchant merchant = merchantService.getMerchantById(merchantId);
+
+        if (user.getWalletBalance() < amount) {
+            throw new RuntimeException("Insufficient wallet balance");
+        }
+
+        // 5. Perform payment
+        user.setWalletBalance(user.getWalletBalance() - amount);
+        merchant.setWalletBalance(merchant.getWalletBalance() + amount);
+
+        userRepository.save(user);
+        merchantService.save(merchant);
+
+        // 6. Save transaction
+        Transaction transaction = new Transaction();
+        transaction.setUserId(user.getId());
+        transaction.setMerchantId(merchantId);
+        transaction.setAmount(amount);
+        transaction.setTimestamp(Instant.now());
+        transaction.setType("PAYMENT");
         transaction.setStatus("SUCCESS");
 
         return transactionRepository.save(transaction);
