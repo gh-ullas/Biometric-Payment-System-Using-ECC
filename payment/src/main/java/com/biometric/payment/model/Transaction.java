@@ -22,4 +22,6 @@ public class Transaction {
     private Instant timestamp;
 
     private String status;
+
+    private String type; // DEPOSIT, WITHDRAW, PAYMENT
 }
