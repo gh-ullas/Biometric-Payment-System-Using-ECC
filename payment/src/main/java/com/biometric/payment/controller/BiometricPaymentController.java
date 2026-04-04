@@ -5,6 +5,7 @@ import com.biometric.payment.dto.SecurePayload;
 import com.biometric.payment.model.Transaction;
 import com.biometric.payment.service.PaymentService;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import javax.crypto.Cipher;
 import javax.crypto.spec.GCMParameterSpec;
@@ -25,7 +26,7 @@ public class BiometricPaymentController {
     }
 
     @PostMapping
-    public Transaction pay(@RequestBody BiometricPaymentRequest request) {
+    public Transaction pay(@Valid @RequestBody BiometricPaymentRequest request) {
         return paymentService.processBiometricPayment(
                 request.getTemplateId(),
                 request.getMerchantId(),

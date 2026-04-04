@@ -1,34 +1,39 @@
 package com.biometric.payment.controller;
 
-import com.biometric.payment.security.ECCUtil;
+import com.biometric.payment.dto.KeyExchangeRequest;
+import com.biometric.payment.dto.KeyExchangeResponse;
+import com.biometric.payment.service.KeyExchangeService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
-import java.security.KeyPair;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/keys")
+@CrossOrigin(origins = "*")
 public class KeyExchangeController {
 
-    private static KeyPair keyPair;
+    private final KeyExchangeService keyExchangeService;
 
-    static {
+    public KeyExchangeController(KeyExchangeService keyExchangeService) {
+        this.keyExchangeService = keyExchangeService;
+    }
+
+    // TASK 3: HANDSHAKE API
+    @PostMapping("/api/keys/exchange")
+    public ResponseEntity<?> exchangeKeys(@Valid @RequestBody KeyExchangeRequest request) {
         try {
-            keyPair = ECCUtil.generateKeyPair();
+            String serverPublicKey = keyExchangeService.performKeyExchange(
+                    request.getDeviceId(),
+                    request.getPublicKey()
+            );
+
+            return ResponseEntity.ok(new KeyExchangeResponse(serverPublicKey));
+
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            return ResponseEntity.badRequest().body(
+                    Map.of("error", "Key exchange failed: " + e.getMessage())
+            );
         }
-    }
-
-    @GetMapping("/public")
-    public Map<String, String> getPublicKey() {
-        return Map.of(
-                "publicKey",
-                ECCUtil.encodePublicKey(keyPair.getPublic())
-        );
-    }
-
-    public static KeyPair getKeyPair() {
-        return keyPair;
     }
 }
