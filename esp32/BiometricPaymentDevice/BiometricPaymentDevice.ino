@@ -16,10 +16,10 @@
 // =============================================================================
 // CONFIGURATION — Change these before flashing
 // =============================================================================
-const char* WIFI_SSID     = "";
-const char* WIFI_PASSWORD = "";
+const char* WIFI_SSID     = "Rathikdev";
+const char* WIFI_PASSWORD = "asdfghjk";
 
-const char* BACKEND_BASE   = "";
+const char* BACKEND_BASE   = "http://10.62.197.112:8080";
 const char* DEVICE_ID      = "esp32_1";
 
 // Derived URLs (built from BACKEND_BASE)
