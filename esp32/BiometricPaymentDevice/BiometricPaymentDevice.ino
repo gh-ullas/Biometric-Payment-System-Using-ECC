@@ -10,16 +10,11 @@
 #include "mbedtls/ecdh.h"
 #include "mbedtls/pk.h"
 #include "mbedtls/md.h"
+#include "secrets.h"
 #include "mbedtls/gcm.h"
 #include "mbedtls/base64.h"
 
-// =============================================================================
-// CONFIGURATION — Change these before flashing
-// =============================================================================
-const char* WIFI_SSID     = "Rathikdev";
-const char* WIFI_PASSWORD = "asdfghjk";
 
-const char* BACKEND_BASE   = "http://10.62.197.112:8080";
 const char* DEVICE_ID      = "esp32_1";
 
 // Derived URLs (built from BACKEND_BASE)
