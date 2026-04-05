@@ -7,7 +7,7 @@ function AuthLayout({ badge, title, description, aside, children }) {
         <section className="space-y-8">
           <Link to="/" className="inline-flex items-center gap-3 text-sm font-semibold text-white/80">
             <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs uppercase tracking-[0.3em]">
-              BPSECC
+              Home
             </span>
             Biometric Payment System
           </Link>

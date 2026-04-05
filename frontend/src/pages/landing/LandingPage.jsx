@@ -33,11 +33,10 @@ function LandingPage() {
               Biometric Payment System
             </span>
             <h1 className="mt-6 max-w-4xl font-['Space_Grotesk'] text-5xl font-bold leading-tight text-white sm:text-6xl">
-              Secure payments using fingerprint and ECC.
+              Make effortless yet secure payments using your fingerprint.
             </h1>
             <p className="mt-6 max-w-3xl text-base leading-8 text-slate-300 sm:text-lg">
-              A production-style fintech frontend for biometric wallet payments, merchant collections,
-              and admin oversight. Ready to connect to a Spring Boot backend when your APIs are ready.
+              Experience the future of payments with our biometric system. Whether you're a user looking to manage your wallet and transactions, a merchant aiming to streamline payments and settlements, our platform offers a seamless and secure solution for all your payment needs.
             </p>
           </div>
         </header>

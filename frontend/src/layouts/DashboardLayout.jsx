@@ -28,8 +28,8 @@ function DashboardLayout({ title, description, role, navItems, children }) {
       <div className="mx-auto flex min-h-screen max-w-7xl flex-col px-4 py-4 sm:px-6 lg:flex-row lg:gap-6 lg:px-8">
         <aside className="panel-surface mb-6 w-full p-5 lg:mb-0 lg:w-80 lg:self-start">
           <Link to="/" className="mb-8 block">
-            <p className="text-xs uppercase tracking-[0.35em] text-cyan-300">Biometric Payment System</p>
-            <h2 className="mt-3 text-2xl font-black">ECC Wallet</h2>
+            <p className="text-xs uppercase tracking-[0.35em] text-cyan-300">Touch And Pay</p>
+            <h2 className="mt-3 text-2xl font-black">Biometric Payment System</h2>
           </Link>
           <nav className="space-y-2">
             {navItems.map((item) => (

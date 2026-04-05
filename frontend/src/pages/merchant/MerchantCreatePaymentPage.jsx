@@ -122,11 +122,11 @@ function MerchantCreatePaymentPage() {
               </div>
               <div className="subtle-card flex items-start gap-3 p-4">
                 <Fingerprint className="mt-0.5 h-5 w-5 text-cyan-300" />
-                The ESP32 device receives the payment task and waits for fingerprint.
+                Place your finger on the device to authenticate your payment.
               </div>
               <div className="subtle-card flex items-start gap-3 p-4">
                 <CheckCircle2 className="mt-0.5 h-5 w-5 text-emerald-300" />
-                Customer authenticates → payment is processed → wallets updated.
+                Place your finger on device - remove - place it again.
               </div>
             </div>
           </div>

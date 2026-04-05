@@ -41,7 +41,7 @@ function UserDashboardPage() {
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           <ActionCard to="/user/add-money" title="Add Money" description="Top up wallet using Razorpay." icon={IndianRupee} />
           <ActionCard to="/user/withdraw" title="Withdraw Money" description="Send a withdrawal request for admin approval." icon={Wallet2} />
-          <ActionCard to="/user/register-fingerprint" title="Register Fingerprint" description="Map your physical Biometric template ID securely using the ESP32." icon={Fingerprint} />
+          <ActionCard to="/user/register-fingerprint" title="Register Fingerprint" description="Map your physical Biometric template." icon={Fingerprint} />
           <ActionCard to="/user/transactions" title="Transaction History" description="Review deposits, withdrawals, and biometric payment records." icon={History} />
         </div>
       </div>

@@ -17,7 +17,7 @@ function MerchantDashboardPage() {
   return (
     <DashboardLayout
       role="merchant"
-      title="Merchant Dashboard"
+      title="Welcome to Your Dashboard"
       description="Collect biometric payments, monitor wallet funds, and manage merchant settlements."
       navItems={merchantNav}
     >
@@ -26,7 +26,7 @@ function MerchantDashboardPage() {
           balance={session.profile?.walletBalance}
           visible={balanceVisible}
           onToggle={() => setBalanceVisible((current) => !current)}
-          caption="Merchant wallets support withdrawals and payment generation only."
+          caption="Wallet balances are updated in real-time."
         />
         <div className="grid gap-5 md:grid-cols-3">
           <ActionCard to="/merchant/withdraw" title="Withdraw" description="Send a settlement request for admin approval." icon={Wallet2} />
