@@ -1,10 +1,10 @@
-# 🔐 Biometric-Based Payment System using ECC
+#  Biometric-Based Payment System using ECC
 
 A secure microtransaction system that enables users to perform payments using **fingerprint authentication**, replacing traditional PIN/OTP methods. The system ensures strong security using **Elliptic Curve Cryptography (ECC)** and encrypted communication.
 
 ---
 
-## 🚀 Overview
+##  Overview
 
 This project focuses on building a **biometric wallet-based payment system** where:
 
@@ -15,13 +15,13 @@ This project focuses on building a **biometric wallet-based payment system** whe
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 Fingerprint Sensor → ESP32 → Backend → Database
 
 ---
 
-## ⚙️ Tech Stack
+## Tech Stack
 
 - **Backend:** Java, Spring Boot  
 - **Frontend:** React.js  
@@ -32,7 +32,7 @@ Fingerprint Sensor → ESP32 → Backend → Database
 
 ---
 
-## 🔐 Key Features
+##  Key Features
 
 - Biometric-based authentication  
 - Secure wallet system  
@@ -42,7 +42,7 @@ Fingerprint Sensor → ESP32 → Backend → Database
 
 ---
 
-## 🔄 Workflow
+##  Workflow
 
 - User registers and enrolls fingerprint  
 - Fingerprint template is encrypted and stored  
@@ -51,7 +51,7 @@ Fingerprint Sensor → ESP32 → Backend → Database
 
 ---
 
-## 🔒 Security Highlights
+##  Security Highlights
 
 - Encrypted biometric data using ECC  
 - Secure communication via HTTPS  
@@ -60,7 +60,7 @@ Fingerprint Sensor → ESP32 → Backend → Database
 
 ---
 
-## ⚠️ Limitations
+##  Limitations
 
 - Depends on sensor accuracy  
 - Biometric privacy considerations  
@@ -68,6 +68,6 @@ Fingerprint Sensor → ESP32 → Backend → Database
 
 ---
 
-## 📌 Summary
+##  Summary
 
 This project demonstrates a **secure and modern payment system** using biometrics and cryptography, providing an alternative to traditional authentication methods.
